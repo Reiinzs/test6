@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Access | Exclusive Content</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Sora:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00aff0; /* Warna biru OnlyFans-style, sangat dipercaya di niche ini */
+            --bg-dark: #000000;
+            --glass: rgba(18, 18, 18, 0.8);
+            --text-gray: #8a8a8e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body { 
+            background: var(--bg-dark); 
+            color: white; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Latar Belakang Sensual Soft Blur */
+        .ambient-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            opacity: 0.5; filter: blur(40px) brightness(0.4);
+        }
+        .ambient-bg video { width: 100%; height: 100%; object-fit: cover; }
+
+        .main-card {
+            width: 90%; max-width: 420px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .profile-img {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            margin: 0 auto 20px;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(0, 175, 240, 0.4);
+        }
+
+        h1 { font-family: 'Sora', sans-serif; font-size: 24px; margin-bottom: 5px; letter-spacing: -1px; }
+        .username { color: var(--primary); font-size: 14px; font-weight: 700; margin-bottom: 25px; display: block; }
+        
+        .disclaimer { 
+            font-size: 13px; color: var(--text-gray); 
+            line-height: 1.5; margin-bottom: 30px; 
+            background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;
+        }
+
+        .cta-stack { display: flex; flex-direction: column; gap: 15px; }
+
+        /* Tombol Redirect: Disamarkan sebagai Verifikasi atau Full Access */
+        .btn-premium {
+            background: var(--primary); color: white;
+            padding: 18px; border-radius: 50px;
+            text-decoration: none; font-weight: 800; font-size: 16px;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: block;
+        }
+        .btn-premium:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(0, 175, 240, 0.5); }
+
+        .btn-unlock {
+            background: transparent; color: white;
+            padding: 17px; border-radius: 50px;
+            font-weight: 700; font-size: 16px;
+            border: 2px solid rgba(255,255,255,0.1);
+            cursor: pointer; transition: 0.3s;
+            opacity: 0.6;
+        }
+
+        .btn-unlocked {
+            background: white !important; color: black !important;
+            opacity: 1 !important; border: none !important;
+        }
+
+        /* Video View */
+        #video-view { display: none; width: 100%; max-width: 800px; animation: scaleUp 0.5s ease; }
+        @keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .player-wrapper { 
+            width: 100%; aspect-ratio: 16/9; background: #000; 
+            border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+        }
+        video { width: 100%; height: 100%; }
+
+        .ad-slot { margin-bottom: 15px; text-align: center; min-height: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg">
+        <video autoplay loop muted playsinline><source src="https://cdn.videy.co/K0FqNyYX1.mp4" type="video/mp4"></video>
+    </div>
+
+    <div class="main-card" id="gate">
+        <img src="https://via.placeholder.com/150/00aff0/ffffff?text=Creator" alt="Profile" class="profile-img">
+        <h1>Exclusive Media</h1>
+        <span class="username">@private_content</span>
+        
+        <div class="disclaimer">
+            This video is private. You must complete the **Age Verification** through the secure server to unlock the player.
+        </div>
+
+        <div class="cta-stack">
+            <a href="https://vowsavageskim.com/uxew973cpz?key=f738358861362dcbdd64a1ed74e31c87" 
+               target="_blank" class="btn-premium" onclick="activatePlayer()">
+               1. Verify Age (Redirect)
+            </a>
+            
+            <button id="unlock-btn" class="btn-unlock" onclick="showVideo()">
+                2. Watch Full Video
+            </button>
+        </div>
+    </div>
+
+    <div id="video-view">
+        <div class="ad-slot" id="banner-ad"></div>
+        <div class="player-wrapper">
+            <video id="player" controls><source src="https://cdn.videy.co/ZAuQ5WZh1.mp4" type="video/mp4"></video>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="https://cdn.videy.co/ZAuQ5WZh1.mp4" download style="color:var(--text-gray); text-decoration:none; font-size:12px;">Download HD Clip</a>
+        </div>
+    </div>
+
+    <script>
+        function activatePlayer() {
+            const btn = document.getElementById('unlock-btn');
+            btn.innerText = "Verifying...";
+            setTimeout(() => {
+                btn.innerText = "Unlock Confirmed - Watch Now";
+                btn.classList.add('btn-unlocked');
+            }, 3000);
+        }
+
+        function showVideo() {
+            const btn = document.getElementById('unlock-btn');
+            if(btn.classList.contains('btn-unlocked')) {
+                document.getElementById('gate').style.display = 'none';
+                document.getElementById('video-view').style.display = 'block';
+                document.getElementById('player').play();
+                
+                // Load Adsterra
+                const adSlot = document.getElementById('banner-ad');
+                const conf = document.createElement('script');
+                conf.innerHTML = `atOptions = {'key':'9124bcf4564df4faf6ef707be6401549','format':'iframe','height':50,'width':320,'params':{}};`;
+                const script = document.createElement('script');
+                script.src = "https://vowsavageskim.com/9124bcf4564df4faf6ef707be6401549/invoke.js";
+                adSlot.appendChild(conf);
+                adSlot.appendChild(script);
+            }
+        }
+    </script>
+</body>
+</html>
